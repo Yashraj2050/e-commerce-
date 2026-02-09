@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.12 0.01 280);
+  --foreground: oklch(0.95 0.01 280);
+  --card: oklch(0.16 0.01 280);
+  --card-foreground: oklch(0.95 0.01 280);
+  --popover: oklch(0.16 0.01 280);
+  --popover-foreground: oklch(0.95 0.01 280);
+  --primary: oklch(0.65 0.25 300); /* Neon Purple */
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.2 0.01 280);
+  --secondary-foreground: oklch(0.95 0.01 280);
+  --muted: oklch(0.2 0.01 280);
+  --muted-foreground: oklch(0.65 0.01 280);
+  --accent: oklch(0.2 0.01 280);
+  --accent-foreground: oklch(0.95 0.01 280);
+  --destructive: oklch(0.6 0.25 25);
+  --border: oklch(0.25 0.01 280);
+  --input: oklch(0.25 0.01 280);
+  --ring: oklch(0.65 0.25 300);
+  --neon-green: oklch(0.7 0.2 145);
+  --neon-cyan: oklch(0.7 0.2 190);
+  --neon-pink: oklch(0.7 0.2 330);
+}
+
+.dark {
+  --background: oklch(0.08 0.01 280);
+  --foreground: oklch(0.98 0.01 280);
+  --card: oklch(0.12 0.01 280);
+  --card-foreground: oklch(0.98 0.01 280);
+  --popover: oklch(0.12 0.01 280);
+  --popover-foreground: oklch(0.98 0.01 280);
+  --primary: oklch(0.7 0.25 300);
+  --primary-foreground: oklch(0.08 0.01 280);
+  --secondary: oklch(0.15 0.01 280);
+  --secondary-foreground: oklch(0.98 0.01 280);
+  --muted: oklch(0.15 0.01 280);
+  --muted-foreground: oklch(0.6 0.01 280);
+  --accent: oklch(0.15 0.01 280);
+  --accent-foreground: oklch(0.98 0.01 280);
+  --destructive: oklch(0.65 0.25 25);
+  --border: oklch(0.2 0.01 280);
+  --input: oklch(0.2 0.01 280);
+  --ring: oklch(0.7 0.25 300);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/50;
+  }
+
+  /* Neon glow effects */
+  .neon-glow {
+    box-shadow: 0 0 10px rgba(163, 66, 255, 0.5),
+                0 0 20px rgba(163, 66, 255, 0.3),
+                0 0 30px rgba(163, 66, 255, 0.1);
+  }
+
+  .neon-glow-green {
+    box-shadow: 0 0 10px rgba(50, 255, 126, 0.5),
+                0 0 20px rgba(50, 255, 126, 0.3),
+                0 0 30px rgba(50, 255, 126, 0.1);
+  }
+
+  .neon-border {
+    border: 1px solid var(--primary);
+    box-shadow: 0 0 5px rgba(163, 66, 255, 0.5),
+                inset 0 0 5px rgba(163, 66, 255, 0.2);
+  }
+
+  .text-neon {
+    text-shadow: 0 0 10px currentColor,
+                 0 0 20px currentColor,
+                 0 0 30px currentColor;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
